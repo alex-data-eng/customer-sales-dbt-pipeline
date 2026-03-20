@@ -1,0 +1,21 @@
+name: 'customer_sales_dbt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'customer_sales_dbt'
+
+model-paths: ['models']
+seed-paths: ['seeds']
+test-paths: ['tests']
+macro-paths: ['macros']
+snapshot-paths: ['snapshots']
+analysis-paths: ['analyses']
+
+target-path: 'target'
+clean-targets:
+  - 'target'
+  - 'dbt_packages'
+
+models:
+  customer_sales_dbt:
+    +materialized: view

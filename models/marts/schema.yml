@@ -1,0 +1,29 @@
+models:
+  - name: dim_orders
+    description: Dimension table for orders
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+
+  - name: dim_customers
+    description: Dimension table for customers
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+
+  - name: fct_customer_balance
+    description: Fact table showing customer order value, payments and outstanding balance
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
