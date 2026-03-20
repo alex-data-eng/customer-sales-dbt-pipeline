@@ -1,0 +1,37 @@
+# Customer Sales dbt Pipeline
+
+## Overview
+This project builds a customer-level financial dataset using dbt and Snowflake.
+
+## Architecture
+RAW → STG → DIM → FACT
+
+## Models
+
+### Staging
+- stg_customers
+- stg_orders
+- stg_order_items
+- stg_payments
+
+### Dimensions
+- dim_customers
+- dim_orders
+
+### Fact
+- fct_customer_balance
+
+## Key Logic
+- Aggregates order item values to calculate total customer spend
+- Aggregates payment data to calculate total paid
+- Computes balance = total_order_value − total_paid
+
+## Tech Stack
+- dbt Core
+- Snowflake
+- SQL
+
+## Features
+- Layered data modelling (staging → dim → fact)
+- Star schema design
+- Data quality tests
