@@ -18,4 +18,10 @@ clean-targets:
 
 models:
   customer_sales_dbt:
-    +materialized: view
+    staging:
+      +materialized: view
+    marts:
+      dims:
+        +materialized: table
+      facts:
+        +materialized: incremental

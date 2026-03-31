@@ -1,29 +1,55 @@
+version: 2
+
 models:
+  - name: dim_customers
+    description: "One row per customer. Contains customer location attributes."
+    columns:
+      - name: customer_id
+        description: "Primary key. Unique identifier for each customer."
+        tests:
+          - not_null
+          - unique
+
   - name: dim_orders
-    description: Dimension table for orders
+    description: "One row per order. Contains order status and purchase timestamp."
     columns:
       - name: order_id
+        description: "Primary key. Unique identifier for each order."
         tests:
           - not_null
           - unique
       - name: customer_id
-        tests:
-          - not_null
-
-  - name: dim_customers
-    description: Dimension table for customers
-    columns:
-      - name: customer_id
-        tests:
-          - not_null
-          - unique
-
-  - name: fct_customer_balance
-    description: Fact table showing customer order value, payments and outstanding balance
-    columns:
-      - name: customer_id
+        description: "Foreign key to dim_customers."
         tests:
           - not_null
           - relationships:
               to: ref('dim_customers')
               field: customer_id
+              config:
+                severity: error
+
+  - name: fct_customer_balance
+    description: "One row per customer. Aggregates total order value, total payments made, and outstanding balance."
+    columns:
+      - name: customer_id
+        description: "Primary key. One row per customer."
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+              config:
+                severity: error
+      - name: total_order_value
+        description: "Sum of all order item prices for this customer."
+        tests:
+          - not_null
+      - name: total_paid
+        description: "Sum of all payments made by this customer."
+        tests:
+          - not_null
+      - name: balance
+        description: "Outstanding balance. total_order_value minus total_paid. Positive means customer owes money."
+        tests:
+          - not_null
